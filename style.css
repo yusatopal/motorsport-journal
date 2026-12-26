@@ -698,4 +698,40 @@ a {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+.paper-stack {
+    position: relative;
+    perspective: 1800px;
+    isolation: isolate;
+}
+
+.paper-page {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    display: none;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.paper-page.active {
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+.paper-page.under-page {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    transform: none;
+}
+
+.paper-page.turning {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
