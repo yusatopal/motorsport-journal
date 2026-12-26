@@ -532,32 +532,19 @@ a {
   isolation: isolate;
 
 }
-
-.page-controls button {
-
+.page-controls {
   position: relative;
-
-  z-index: 1001;
-
-  border: 1px solid var(--ink);
-
-  background: transparent;
-
-  color: var(--ink);
-
-  padding: 11px 15px;
-
-  cursor: pointer;
-
-  font-family: "DM Mono", monospace;
-
-  font-size: 10px;
-
-  letter-spacing: 1px;
-
-  transition: 0.2s ease;
-
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 15px 0;
+  margin-top: 0;
+  margin-bottom: 25px;
+  isolation: isolate;
 }
+
 
 .page-controls button:hover {
 
