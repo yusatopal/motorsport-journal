@@ -1017,4 +1017,16 @@ a {
   z-index: 1;
   transform: translateZ(-1px);
 }
+/* PAGE CONTROLS - TOP POSITION */
 
+.page-controls {
+  position: relative;
+  z-index: 1000;
+  margin-top: 0;
+  margin-bottom: 25px;
+  clear: both;
+}
+
+.paper-stack {
+  margin-top: 0;
+}
