@@ -864,4 +864,22 @@ a {
     margin-top: 20px;
     padding-bottom: 30px;
   }
+/* Keep article content away from page controls */
+.paper-page {
+  box-sizing: border-box;
+  padding-bottom: 110px !important;
+}
+
+/* Give the newspaper content breathing room */
+.paper-page .page-content,
+.paper-page .newspaper-content {
+  padding-bottom: 60px;
+}
+
+/* Keep controls separated from the newspaper */
+.page-controls {
+  margin-top: 35px;
+  padding-top: 25px;
+  padding-bottom: 35px;
+  background: var(--navy);
 }
