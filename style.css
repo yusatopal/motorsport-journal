@@ -503,33 +503,66 @@ a {
   margin-top: 25px;
   color: var(--muted);
 }
-
 .page-controls {
+
+  position: relative;
+
+  z-index: 1000;
+
   display: flex;
+
   justify-content: space-between;
+
   align-items: center;
-  padding-top: 22px;
+
+  width: 100%;
+
+  padding: 22px 0 30px;
+
+  margin-top: 20px;
+
+  isolation: isolate;
+
 }
 
 .page-controls button {
+
+  position: relative;
+
+  z-index: 1001;
+
   border: 1px solid var(--ink);
+
   background: transparent;
+
   color: var(--ink);
+
   padding: 11px 15px;
+
   cursor: pointer;
+
   font-family: "DM Mono", monospace;
+
   font-size: 10px;
+
   letter-spacing: 1px;
+
   transition: 0.2s ease;
+
 }
 
-.page-controls button:hover:not(:disabled) {
-  background: var(--navy);
-  color: var(--paper);
+.page-controls button:hover {
+
+  background: var(--ink);
+
+  color: var(--navy);
+
 }
 
 .page-controls button:disabled {
-  opacity: 0.3;
+
+  opacity: 0.35;
+
   cursor: not-allowed;
 }
 
