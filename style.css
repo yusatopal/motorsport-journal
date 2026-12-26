@@ -90,7 +90,7 @@ a {
   background: var(--paper);
   padding: 26px 36px 22px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 22px 65px rgba(0, 0, 0, 0.28);
   background-image:
     radial-gradient(rgba(80, 62, 35, 0.09) 0.55px, transparent 0.55px);
