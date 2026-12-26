@@ -2,185 +2,227 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101e35">
+  <title>Motorsport Journal — The Racing Press</title>
+  <meta name="description" content="Motorsporları, yarış kültürü, mühendislik ve hız üzerine bağımsız dijital gazete.">
 
-    <meta name="description" content="Independent motorsports journalism, racing news and technical analysis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <title>Motorsport Journal | Racing Beyond Limits</title>
-
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
+  <div class="site-shell">
 
-    <!-- HEADER -->
-    <header class="site-header">
-
-        <div class="logo">
-            <a href="index.html">MOTORSPORT<span> JOURNAL.</span></a>
-        </div>
-
-        <nav class="main-nav">
-            <a href="#home">Ana Sayfa</a>
-            <a href="#news">Haberler</a>
-            <a href="#analysis">Analiz</a>
-            <a href="#technology">Teknoloji</a>
-            <a href="#about">Hakkımızda</a>
-        </nav>
-
-        <button id="language-toggle" type="button">
-            EN / TR
-        </button>
-
+    <header class="topbar">
+      <a class="brand-small" href="#home">MJ<span>.</span></a>
+      <div class="edition" data-tr="BAĞIMSIZ MOTORSPORLARI GAZETESİ" data-en="INDEPENDENT MOTORSPORT NEWSPAPER">
+        BAĞIMSIZ MOTORSPORLARI GAZETESİ
+      </div>
+      <button class="language-button" id="language-toggle" type="button">EN</button>
     </header>
 
+    <main class="newspaper" id="home">
 
-    <!-- MAIN -->
-    <main>
+      <div class="paper-topline">
+        <span data-tr="HIZ · TEKNOLOJİ · REKABET" data-en="SPEED · TECHNOLOGY · COMPETITION">HIZ · TEKNOLOJİ · REKABET</span>
+        <span data-tr="DİJİTAL YAYIN / 2026" data-en="DIGITAL EDITION / 2026">DİJİTAL YAYIN / 2026</span>
+      </div>
 
-        <!-- HERO -->
-        <section class="hero" id="home">
+      <div class="masthead">
+        <div class="masthead-kicker" data-tr="PİSTLERDEN, PADOKLARDAN VE MÜHENDİSLİK DÜNYASINDAN" data-en="FROM THE CIRCUITS, PADDOCKS AND WORLD OF ENGINEERING">
+          PİSTLERDEN, PADOKLARDAN VE MÜHENDİSLİK DÜNYASINDAN
+        </div>
+        <h1>MOTORSPORT<br class="mobile-break"> JOURNAL<span>.</span></h1>
+        <div class="masthead-bottom">
+          <span>EST. 2026</span>
+          <span data-tr="SAYI NO. 001" data-en="ISSUE NO. 001">SAYI NO. 001</span>
+          <span data-tr="HER YARIŞIN BİR HİKÂYESİ VAR" data-en="EVERY RACE HAS A STORY">HER YARIŞIN BİR HİKÂYESİ VAR</span>
+        </div>
+      </div>
 
-            <div class="hero-content">
-                <p class="eyebrow">INDEPENDENT MOTORSPORTS JOURNALISM</p>
+      <nav class="paper-nav">
+        <a href="#front-page" data-tr="MANŞET" data-en="FRONT PAGE">MANŞET</a>
+        <a href="#news" data-tr="HABERLER" data-en="NEWS">HABERLER</a>
+        <a href="#analysis" data-tr="ANALİZ" data-en="ANALYSIS">ANALİZ</a>
+        <a href="#technology" data-tr="TEKNOLOJİ" data-en="TECHNOLOGY">TEKNOLOJİ</a>
+        <a href="#about" data-tr="HAKKIMIZDA" data-en="ABOUT">HAKKIMIZDA</a>
+      </nav>
 
-                <h1>RACING<br>BEYOND<br>LIMITS.</h1>
+      <div class="paper-stack" id="paper-stack">
 
-                <p class="hero-description">
-                    Yarış dünyasının ötesine geç.
-                    Hızı, teknolojiyi ve rekabeti keşfet.
-                </p>
+        <!-- PAGE 1 -->
+        <section class="paper-page active" data-page="0" id="front-page">
+          <div class="page-heading">
+            <span data-tr="ÖN SAYFA" data-en="FRONT PAGE">ÖN SAYFA</span>
+            <span>01 / 03</span>
+          </div>
 
-                <a href="#news" class="hero-button">
-                    YAYINLARI KEŞFET →
-                </a>
+          <div class="breaking-line">
+            <span class="breaking-tag" data-tr="MANŞET" data-en="HEADLINE">MANŞET</span>
+            <span data-tr="MOTORSPORLARININ NABZI" data-en="THE PULSE OF MOTORSPORT">MOTORSPORLARININ NABZI</span>
+          </div>
+
+          <div class="lead-story">
+            <div class="lead-copy">
+              <div class="category" data-tr="YARIŞ KÜLTÜRÜ · ÖZEL DOSYA" data-en="RACING CULTURE · FEATURE">YARIŞ KÜLTÜRÜ · ÖZEL DOSYA</div>
+              <h2 data-tr="HIZIN<br>ÖTESİNDE." data-en="BEYOND<br>THE SPEED.">HIZIN<br>ÖTESİNDE.</h2>
+              <p class="lead-description" data-tr="Motorsporları yalnızca bitiş çizgisinden ibaret değil. Mühendislik, strateji, cesaret ve insan sınırlarının kesiştiği yerde başlıyor." data-en="Motorsport is about more than the finish line. It begins where engineering, strategy, courage and human limits meet.">
+                Motorsporları yalnızca bitiş çizgisinden ibaret değil. Mühendislik, strateji, cesaret ve insan sınırlarının kesiştiği yerde başlıyor.
+              </p>
+              <a class="read-link" href="article.html">
+                <span data-tr="DOSYAYI OKU" data-en="READ THE FEATURE">DOSYAYI OKU</span> ↗
+              </a>
             </div>
 
-            <div class="hero-number">
-                001
+            <div class="lead-visual">
+              <img src="https://images.unsplash.com/photo-1532906619279-a4b7267faa66?auto=format&fit=crop&w=1200&q=85" alt="Yarış pistinde motorsporları aracı">
+              <span class="image-caption" data-tr="HIZIN arkasındaki insan ve makine." data-en="The human and machine behind the speed.">HIZIN ARKASINDAKİ İNSAN VE MAKİNE.</span>
             </div>
+          </div>
 
+          <div class="front-columns">
+            <article class="column-story">
+              <span class="category" data-tr="TEKNOLOJİ" data-en="TECHNOLOGY">TEKNOLOJİ</span>
+              <h3 data-tr="Bir yarış otomobilini hızlı yapan nedir?" data-en="What makes a racing car fast?">Bir yarış otomobilini hızlı yapan nedir?</h3>
+              <p data-tr="Aerodinamikten lastik yönetimine, performansın ardındaki mühendislik." data-en="From aerodynamics to tyre management, the engineering behind performance.">Aerodinamikten lastik yönetimine, performansın ardındaki mühendislik.</p>
+            </article>
+            <article class="column-story">
+              <span class="category" data-tr="ANALİZ" data-en="ANALYSIS">ANALİZ</span>
+              <h3 data-tr="Pistte saniyelerin değeri" data-en="The value of seconds on track">Pistte saniyelerin değeri</h3>
+              <p data-tr="Strateji, karar verme ve yarış temposunun görünmeyen savaşı." data-en="Strategy, decision-making and the unseen battle of race pace.">Strateji, karar verme ve yarış temposunun görünmeyen savaşı.</p>
+            </article>
+            <article class="column-story">
+              <span class="category" data-tr="PADOK" data-en="PADDOCK">PADOK</span>
+              <h3 data-tr="Pilotun zihnindeki yarış" data-en="The race inside a driver's mind">Pilotun zihnindeki yarış</h3>
+              <p data-tr="Fiziksel dayanıklılık ve zihinsel hazırlığın sınırları." data-en="The limits of physical endurance and mental preparation.">Fiziksel dayanıklılık ve zihinsel hazırlığın sınırları.</p>
+            </article>
+          </div>
+
+          <div class="page-footer">
+            <span>MOTORSPORT JOURNAL</span>
+            <span data-tr="BİRİNCİ SAYFA" data-en="PAGE ONE">BİRİNCİ SAYFA</span>
+          </div>
         </section>
 
+        <!-- PAGE 2 -->
+        <section class="paper-page" data-page="1" id="news">
+          <div class="page-heading">
+            <span data-tr="HABERLER VE ANALİZLER" data-en="NEWS AND ANALYSIS">HABERLER VE ANALİZLER</span>
+            <span>02 / 03</span>
+          </div>
 
-        <!-- LATEST NEWS -->
-        <section class="news-section" id="news">
+          <div class="section-title">
+            <span data-tr="PADOKTAN NOTLAR" data-en="NOTES FROM THE PADDOCK">PADOKTAN NOTLAR</span>
+            <h2 data-tr="SON YAZILAR" data-en="LATEST STORIES">SON YAZILAR</h2>
+          </div>
 
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">THE LATEST</p>
-                    <h2>SON YAYINLAR</h2>
-                </div>
+          <div class="news-grid">
+            <article class="news-card featured-news">
+              <img src="https://images.unsplash.com/photo-150 racing?auto=format&fit=crop&w=1000&q=85" alt="Motorsporları">
+              <div class="category" data-tr="MOTORSPORT · 07 DK OKUMA" data-en="MOTORSPORT · 07 MIN READ">MOTORSPORT · 07 DK OKUMA</div>
+              <h3 data-tr="Formula 1: Hızın ötesindeki rekabet" data-en="Formula 1: Competition beyond speed">Formula 1: Hızın ötesindeki rekabet</h3>
+              <p data-tr="Bir Formula 1 hafta sonunda gözden kaçan strateji, mühendislik ve takım çalışması." data-en="The strategy, engineering and teamwork often overlooked during a Formula 1 weekend.">Bir Formula 1 hafta sonunda gözden kaçan strateji, mühendislik ve takım çalışması.</p>
+              <a href="article.html" class="read-link"><span data-tr="YAZIYI OKU" data-en="READ STORY">YAZIYI OKU</span> ↗</a>
+            </article>
 
-                <span>01 — 03</span>
-            </div>
+            <article class="news-card">
+              <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=900&q=85" alt="Mühendislik">
+              <div class="category" data-tr="MÜHENDİSLİK · 06 DK" data-en="ENGINEERING · 06 MIN">MÜHENDİSLİK · 06 DK</div>
+              <h3 data-tr="Aerodinamik: Görünmeyen güç" data-en="Aerodynamics: The invisible force">Aerodinamik: Görünmeyen güç</h3>
+              <p data-tr="Hava akışını yönetmek, pistteki performansı nasıl değiştirir?" data-en="How does managing airflow change performance on track?">Hava akışını yönetmek, pistteki performansı nasıl değiştirir?</p>
+            </article>
 
+            <article class="news-card">
+              <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Gece manzarası">
+              <div class="category" data-tr="ANALİZ · 05 DK" data-en="ANALYSIS · 05 MIN">ANALİZ · 05 DK</div>
+              <h3 data-tr="Lastik savaşı: Stratejinin temeli" data-en="The tyre battle: The foundation of strategy">Lastik savaşı: Stratejinin temeli</h3>
+              <p data-tr="Bir lastik seçimi yarışın bütün hikâyesini değiştirebilir." data-en="One tyre choice can change the entire story of a race.">Bir lastik seçimi yarışın bütün hikâyesini değiştirebilir.</p>
+            </article>
 
-            <div class="article-grid">
+            <article class="news-card">
+              <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=85" alt="Performans otomobili">
+              <div class="category" data-tr="OTOMOBİL · 08 DK" data-en="AUTOMOTIVE · 08 MIN">OTOMOBİL · 08 DK</div>
+              <h3 data-tr="Pistten yola: Yarışın mirası" data-en="From track to road: Racing heritage">Pistten yola: Yarışın mirası</h3>
+              <p data-tr="Yarış teknolojileri günlük kullandığımız otomobilleri nasıl etkiliyor?" data-en="How does racing technology influence the cars we drive every day?">Yarış teknolojileri günlük kullandığımız otomobilleri nasıl etkiliyor?</p>
+            </article>
+          </div>
 
-                <article class="article-card">
+          <div class="analysis-strip" id="analysis">
+            <span class="category" data-tr="EDİTÖRÜN NOTU" data-en="EDITOR'S NOTE">EDİTÖRÜN NOTU</span>
+            <p data-tr="Bir yarışı anlamak için yalnızca kimin kazandığına bakma. Nasıl kazandığına bak." data-en="To understand a race, don't just look at who won. Look at how they won.">Bir yarışı anlamak için yalnızca kimin kazandığına bak. Nasıl kazandığına bak.</p>
+          </div>
 
-                    <div class="article-image image-one">
-                        <span>FORMULA 1</span>
-                    </div>
-
-                    <div class="article-info">
-                        <p class="article-category">MOTORSPORT / NEWS</p>
-
-                        <h3>Formula 1: Hızın Ötesindeki Rekabet</h3>
-
-                        <p>
-                            Yarış dünyasında başarı yalnızca hızdan
-                            ibaret değildir.
-                        </p>
-
-                        <a href="article.html">YAZIYI OKU →</a>
-                    </div>
-
-                </article>
-
-
-                <article class="article-card">
-
-                    <div class="article-image image-two">
-                        <span>ENGINEERING</span>
-                    </div>
-
-                    <div class="article-info">
-                        <p class="article-category">TECHNOLOGY / ANALYSIS</p>
-
-                        <h3>Aerodinamik: Görünmeyen Güç</h3>
-
-                        <p>
-                            Bir yarış otomobilinin performansını
-                            belirleyen mühendislik.
-                        </p>
-
-                        <a href="#">YAZIYI OKU →</a>
-                    </div>
-
-                </article>
-
-
-                <article class="article-card">
-
-                    <div class="article-image image-three">
-                        <span>ENDURANCE</span>
-                    </div>
-
-                    <div class="article-info">
-                        <p class="article-category">RACING / HISTORY</p>
-
-                        <h3>Dayanıklılık Yarışlarının Dünyası</h3>
-
-                        <p>
-                            Saatler süren mücadelede strateji,
-                            dayanıklılık ve takım çalışması.
-                        </p>
-
-                        <a href="#">YAZIYI OKU →</a>
-                    </div>
-
-                </article>
-
-            </div>
-
+          <div class="page-footer">
+            <span>MOTORSPORT JOURNAL</span>
+            <span data-tr="İKİNCİ SAYFA" data-en="PAGE TWO">İKİNCİ SAYFA</span>
+          </div>
         </section>
 
+        <!-- PAGE 3 -->
+        <section class="paper-page" data-page="2" id="technology">
+          <div class="page-heading">
+            <span data-tr="TEKNOLOJİ VE YAYIN" data-en="TECHNOLOGY AND EDITION">TEKNOLOJİ VE YAYIN</span>
+            <span>03 / 03</span>
+          </div>
 
-        <!-- ABOUT -->
-        <section class="about-section" id="about">
+          <div class="section-title">
+            <span data-tr="MAKİNELERİN ARDINDAKİ BİLİM" data-en="THE SCIENCE BEHIND THE MACHINES">MAKİNELERİN ARDINDAKİ BİLİM</span>
+            <h2 data-tr="TEKNOLOJİ<br>HİÇ DURMAZ." data-en="TECHNOLOGY<br>NEVER STOPS.">TEKNOLOJİ<br>HİÇ DURMAZ.</h2>
+          </div>
 
-            <p class="eyebrow">OUR PHILOSOPHY</p>
+          <div class="technology-feature">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85" alt="Performans otomobili">
+            <div>
+              <span class="category" data-tr="MÜHENDİSLİK / ÖZEL DOSYA" data-en="ENGINEERING / FEATURE">MÜHENDİSLİK / ÖZEL DOSYA</span>
+              <h3 data-tr="Performansın arkasındaki bilim" data-en="The science behind performance">Performansın arkasındaki bilim</h3>
+              <p data-tr="Her çizginin, her parçanın ve her kararın bir amacı var. Yarış dünyasında küçük ayrıntılar büyük farklar yaratır." data-en="Every line, every component and every decision has a purpose. In racing, small details make a big difference.">Her çizginin, her parçanın ve her kararın bir amacı var. Yarış dünyasında küçük ayrıntılar büyük farklar yaratır.</p>
+            </div>
+          </div>
 
-            <h2>
-                SPEED IS ONLY<br>
-                THE BEGINNING.
-            </h2>
-
-            <p>
-                Motorsport Journal is an independent publication
-                dedicated to motorsports, engineering and racing culture.
+          <div class="about-block" id="about">
+            <div class="category" data-tr="HAKKIMIZDA" data-en="ABOUT US">HAKKIMIZDA</div>
+            <h2 data-tr="YARIŞI<br>ANLAMAK İÇİN." data-en="TO UNDERSTAND<br>THE RACE.">YARIŞI<br>ANLAMAK İÇİN.</h2>
+            <p data-tr="Motorsport Journal; motorsporlarını, otomotiv mühendisliğini, yarış kültürünü ve teknolojiyi merak edenler için hazırlanmış bağımsız bir dijital yayın projesidir. Amacımız yalnızca sonucu değil, sonucun arkasındaki hikâyeyi de anlatmak." data-en="Motorsport Journal is an independent digital publication for those curious about motorsport, automotive engineering, racing culture and technology. Our aim is to tell not only the result, but also the story behind it.">
+              Motorsport Journal; motorsporlarını, otomotiv mühendisliğini, yarış kültürünü ve teknolojiyi merak edenler için hazırlanmış bağımsız bir dijital yayın projesidir. Amacımız yalnızca sonucu değil, sonucun arkasındaki hikâyeyi de anlatmak.
             </p>
+          </div>
 
+          <div class="quote-block">
+            <span>“</span>
+            <p data-tr="Hız bir sonuçtur. Onu mümkün kılan ise mühendisliktir." data-en="Speed is the result. Engineering is what makes it possible.">Hız bir sonuçtur. Onu mümkün kılan ise mühendisliktir.</p>
+          </div>
+
+          <div class="page-footer">
+            <span>MOTORSPORT JOURNAL</span>
+            <span data-tr="ÜÇÜNCÜ SAYFA" data-en="PAGE THREE">ÜÇÜNCÜ SAYFA</span>
+          </div>
         </section>
+
+      </div>
+
+      <div class="page-controls">
+        <button id="prev-page" type="button" disabled>← <span data-tr="ÖNCEKİ" data-en="PREVIOUS">ÖNCEKİ</span></button>
+        <div class="page-indicator">
+          <span id="current-page">01</span>
+          <span class="indicator-divider">/</span>
+          <span>03</span>
+        </div>
+        <button id="next-page" type="button"><span data-tr="SONRAKİ" data-en="NEXT">SONRAKİ</span> →</button>
+      </div>
 
     </main>
 
-
-    <!-- FOOTER -->
     <footer class="site-footer">
-
-        <h2>MOTORSPORT JOURNAL.</h2>
-
-        <p>Independent motorsports publication.</p>
-
-        <p>© 2026 Motorsport Journal. All rights reserved.</p>
-
+      <span>© 2026 MOTORSPORT JOURNAL</span>
+      <span data-tr="HIZIN ARDINDAKİ HİKÂYE." data-en="THE STORY BEHIND THE SPEED.">HIZIN ARDINDAKİ HİKÂYE.</span>
     </footer>
 
+  </div>
 </body>
 </html>
-
