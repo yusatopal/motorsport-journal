@@ -1,74 +1,173 @@
 
-const translations = {
-    tr: {
-        nav: ["Ana Sayfa", "Haberler", "Analiz", "Teknoloji", "Hakkımızda"],
-        heroLabel: "BAĞIMSIZ MOTORSPORLARI YAYINCILIĞI",
-        heroDescription: "Yarış dünyasının ötesine geç. Hızı, teknolojiyi ve rekabeti keşfet.",
-        heroButton: "YAYINLARI KEŞFET →",
-        newsLabel: "SON YAYINLAR",
-        newsTitle: "SON YAYINLAR",
-        articles: [
-            ["Formula 1: Hızın Ötesindeki Rekabet", "Yarış dünyasında başarı yalnızca hızdan ibaret değildir.", "YAZIYI OKU →"],
-            ["Aerodinamik: Görünmeyen Güç", "Bir yarış otomobilinin performansını belirleyen mühendislik.", "YAZIYI OKU →"],
-            ["Dayanıklılık Yarışlarının Dünyası", "Saatler süren mücadelede strateji, dayanıklılık ve takım çalışması.", "YAZIYI OKU →"]
-        ],
-        aboutTitle: "HIZ SADECE BİR BAŞLANGIÇ.",
-        aboutDescription: "Motorsport Journal; motor sporlarına, mühendisliğe ve yarış kültürüne adanmış bağımsız bir yayındır.",
-        footerDescription: "Bağımsız motorsporları yayını."
-    },
+// MOTORSPORT JOURNAL
+// Newspaper page turning + Turkish / English language system
 
-    en: {
-        nav: ["Home", "News", "Analysis", "Technology", "About"],
-        heroLabel: "INDEPENDENT MOTORSPORTS JOURNALISM",
-        heroDescription: "Go beyond the racing world. Discover speed, technology and competition.",
-        heroButton: "EXPLORE STORIES →",
-        newsLabel: "THE LATEST",
-        newsTitle: "LATEST STORIES",
-        articles: [
-            ["Formula 1: Beyond the Speed", "Success in racing is about much more than speed.", "READ STORY →"],
-            ["Aerodynamics: The Invisible Force", "The engineering that defines a racing car's performance.", "READ STORY →"],
-            ["The World of Endurance Racing", "Strategy, endurance and teamwork in a battle against time.", "READ STORY →"]
-        ],
-        aboutTitle: "SPEED IS ONLY THE BEGINNING.",
-        aboutDescription: "Motorsport Journal is an independent publication dedicated to motorsports, engineering and racing culture.",
-        footerDescription: "Independent motorsports publication."
-    }
-};
+const pages = Array.from(document.querySelectorAll(".paper-page"));
 
-let currentLanguage = "tr";
-
+const nextButton = document.getElementById("next-page");
+const prevButton = document.getElementById("prev-page");
+const currentPageLabel = document.getElementById("current-page");
 const languageButton = document.getElementById("language-toggle");
 
+let currentPage = 0;
+let isAnimating = false;
+let currentLanguage = "tr";
+
+const totalPages = pages.length;
+
+function updatePageControls() {
+  currentPageLabel.textContent = String(currentPage + 1).padStart(2, "0");
+
+  prevButton.disabled = currentPage === 0;
+  nextButton.disabled = currentPage === totalPages - 1;
+}
+
+function showPage(index, direction) {
+  if (isAnimating) return;
+  if (index < 0 || index >= totalPages || index === currentPage) return;
+
+  isAnimating = true;
+
+  const oldPage = pages[currentPage];
+  const newPage = pages[index];
+
+  // Prepare the page underneath.
+  newPage.classList.add("under-page");
+  newPage.classList.remove("active", "turning", "forward", "backward", "no-transition");
+
+  // Make the current page the turning sheet.
+  oldPage.classList.remove("active", "under-page");
+  oldPage.classList.add("turning");
+
+  // Set the initial transform without animation.
+  oldPage.classList.add("no-transition");
+
+  if (direction === "forward") {
+    oldPage.classList.remove("backward");
+    oldPage.classList.add("forward");
+    oldPage.style.transform = "rotateY(0deg)";
+  } else {
+    oldPage.classList.remove("forward");
+    oldPage.classList.add("backward");
+    oldPage.style.transform = "rotateY(0deg)";
+  }
+
+  // Force the browser to apply the initial state.
+  void oldPage.offsetWidth;
+
+  oldPage.classList.remove("no-transition");
+
+  // Update the destination page.
+  currentPage = index;
+  updatePageControls();
+
+  requestAnimationFrame(() => {
+    if (direction === "forward") {
+      oldPage.style.transform = "rotateY(-180deg)";
+    } else {
+      oldPage.style.transform = "rotateY(180deg)";
+    }
+  });
+
+  const finishTurning = (event) => {
+    if (event && event.target !== oldPage) return;
+    if (event && event.propertyName !== "transform") return;
+
+    oldPage.removeEventListener("transitionend", finishTurning);
+
+    oldPage.classList.remove(
+      "turning",
+      "forward",
+      "backward",
+      "no-transition"
+    );
+
+    oldPage.style.transform = "";
+
+    // Hide the old page and reveal the new one.
+    oldPage.style.display = "none";
+
+    newPage.classList.remove("under-page");
+    newPage.classList.add("active");
+
+    isAnimating = false;
+  };
+
+  oldPage.addEventListener("transitionend", finishTurning);
+
+  // Fallback in case transitionend does not fire.
+  window.setTimeout(() => {
+    if (isAnimating) finishTurning();
+  }, 1100);
+}
+
+function nextPage() {
+  showPage(currentPage + 1, "forward");
+}
+
+function previousPage() {
+  showPage(currentPage - 1, "backward");
+}
+
+nextButton.addEventListener("click", nextPage);
+prevButton.addEventListener("click", previousPage);
+
+// Keyboard controls.
+document.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowRight") {
+    nextPage();
+  }
+
+  if (event.key === "ArrowLeft") {
+    previousPage();
+  }
+});
+
+// Turkish / English language system.
 function changeLanguage() {
-    currentLanguage = currentLanguage === "tr" ? "en" : "tr";
+  currentLanguage = currentLanguage === "tr" ? "en" : "tr";
 
-    const content = translations[currentLanguage];
+  document.documentElement.lang = currentLanguage;
 
-    document.documentElement.lang = currentLanguage;
+  document.querySelectorAll("[data-tr][data-en]").forEach((element) => {
+    const translatedText = element.dataset[currentLanguage];
 
-    document.querySelectorAll(".main-nav a").forEach((link, index) => {
-        link.textContent = content.nav[index];
-    });
+    if (translatedText !== undefined) {
+      element.innerHTML = translatedText;
+    }
+  });
 
-    document.querySelector(".hero .eyebrow").textContent = content.heroLabel;
-    document.querySelector(".hero-description").textContent = content.heroDescription;
-    document.querySelector(".hero-button").textContent = content.heroButton;
-
-    document.querySelector(".section-heading .eyebrow").textContent = content.newsLabel;
-    document.querySelector(".section-heading h2").textContent = content.newsTitle;
-
-    document.querySelectorAll(".article-card").forEach((card, index) => {
-        card.querySelector("h3").textContent = content.articles[index][0];
-        card.querySelector(".article-info > p:not(.article-category)").textContent = content.articles[index][1];
-        card.querySelector(".article-info a").textContent = content.articles[index][2];
-    });
-
-    document.querySelector(".about-section h2").textContent = content.aboutTitle;
-    document.querySelector(".about-section > p:last-child").textContent = content.aboutDescription;
-    document.querySelector(".site-footer > p:nth-of-type(1)").textContent = content.footerDescription;
-
-    languageButton.textContent = currentLanguage === "tr" ? "EN / TR" : "TR / EN";
+  languageButton.textContent = currentLanguage === "tr" ? "EN" : "TR";
 }
 
 languageButton.addEventListener("click", changeLanguage);
 
+// Navigation: turn to the page containing the selected section.
+document.querySelectorAll(".paper-nav a").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const target = link.getAttribute("href");
+    const targetPage = document.querySelector(target);
+
+    if (!targetPage) return;
+
+    event.preventDefault();
+
+    const destination = Number(targetPage.dataset.page);
+
+    if (Number.isNaN(destination) || destination === currentPage) {
+      return;
+    }
+
+    showPage(destination, destination > currentPage ? "forward" : "backward");
+  });
+});
+
+// Initial state.
+pages.forEach((page, index) => {
+  page.classList.remove("active", "under-page", "turning");
+  page.style.display = index === 0 ? "block" : "none";
+});
+
+pages[0].classList.add("active");
+
+updatePageControls();
