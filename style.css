@@ -780,3 +780,19 @@ a {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+
+/* Page navigation controls */
+.page-controls {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Keep navigation buttons above page layers */
+.page-controls button {
+  position: relative;
+  z-index: 101;
+  cursor: pointer;
+}
