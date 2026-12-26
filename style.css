@@ -2,12 +2,12 @@
 :root {
   --navy: #101e35;
   --navy-light: #1b2d49;
-  --paper: #eee5d1;
-  --paper-dark: #dfd3bc;
-  --ink: #172238;
-  --muted: #777263;
-  --red: #a93432;
-  --line: rgba(23, 34, 56, 0.25);
+  --paper: #101e35;
+  --paper-dark: #1b2d49;
+  --ink: #eee5d1;
+  --muted: #c0b8a6;
+  --red: #d45b55;
+  --line: rgba(238, 229, 209, 0.25);
 }
 
 * {
