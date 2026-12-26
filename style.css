@@ -854,4 +854,14 @@ a {
   opacity: 1;
   pointer-events: auto;
 }
+@media (max-width: 768px) {
+  .paper-stack {
+    min-height: 1450px;
+    height: 1450px;
+  }
 
+  .page-controls {
+    margin-top: 20px;
+    padding-bottom: 30px;
+  }
+}
