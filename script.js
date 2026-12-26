@@ -30,6 +30,7 @@ function showPage(index, direction) {
 
   const oldPage = pages[currentPage];
   const newPage = pages[index];
+  newPage.style.display = "block";
 
   // Prepare the page underneath.
   newPage.classList.add("under-page");
