@@ -883,3 +883,37 @@ a {
   padding-bottom: 35px;
   background: var(--navy);
 }
+
+/* TECHNOLOGY PAGE LAYOUT FIX */
+#technology {
+  height: auto;
+  min-height: 1200px;
+  padding-bottom: 45px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+#technology .technology-feature {
+  margin-bottom: 45px;
+}
+
+#technology .about-block {
+  margin-bottom: 45px;
+}
+
+#technology .quote-block {
+  margin-bottom: 35px;
+}
+
+#technology .page-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+}
+
+/* Keep navigation below the entire newspaper */
+.page-controls {
+  position: relative;
+  z-index: 1000;
+  margin-top: 35px;
+  clear: both;
+}
