@@ -735,3 +735,38 @@ a {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }
+
+.paper-stack {
+  position: relative;
+  perspective: 1800px;
+  isolation: isolate;
+}
+
+.paper-page {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.paper-page.active {
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.paper-page.under-page {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.paper-page.turning {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
