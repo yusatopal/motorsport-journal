@@ -22,6 +22,7 @@ function updatePageControls() {
   nextButton.disabled = currentPage === totalPages - 1;
 }
 
+
 function showPage(index, direction) {
   if (isAnimating) return;
   if (index < 0 || index >= totalPages || index === currentPage) return;
@@ -30,76 +31,62 @@ function showPage(index, direction) {
 
   const oldPage = pages[currentPage];
   const newPage = pages[index];
+
+  // Make both pages visible.
+  oldPage.style.display = "block";
   newPage.style.display = "block";
 
-  // Prepare the page underneath.
+  // Prepare the destination page underneath.
+  newPage.classList.remove("active", "turning", "forward", "backward");
   newPage.classList.add("under-page");
-  newPage.classList.remove("active", "turning", "forward", "backward", "no-transition");
 
-  // Make the current page the turning sheet.
+  // Prepare the current page for turning.
   oldPage.classList.remove("active", "under-page");
-  oldPage.classList.add("turning");
+  oldPage.classList.add("turning", direction);
 
-  // Set the initial transform without animation.
-  oldPage.classList.add("no-transition");
+  oldPage.style.transform = "rotateY(0deg)";
 
-  if (direction === "forward") {
-    oldPage.classList.remove("backward");
-    oldPage.classList.add("forward");
-    oldPage.style.transform = "rotateY(0deg)";
-  } else {
-    oldPage.classList.remove("forward");
-    oldPage.classList.add("backward");
-    oldPage.style.transform = "rotateY(0deg)";
-  }
-
-  // Force the browser to apply the initial state.
   void oldPage.offsetWidth;
 
-  oldPage.classList.remove("no-transition");
+  requestAnimationFrame(() => {
+    oldPage.style.transform =
+      direction === "forward"
+        ? "rotateY(-180deg)"
+        : "rotateY(180deg)";
+  });
 
-  // Update the destination page.
   currentPage = index;
   updatePageControls();
 
-  requestAnimationFrame(() => {
-    if (direction === "forward") {
-      oldPage.style.transform = "rotateY(-180deg)";
-    } else {
-      oldPage.style.transform = "rotateY(180deg)";
-    }
-  });
+  let finished = false;
 
-  const finishTurning = (event) => {
-    if (event && event.target !== oldPage) return;
-    if (event && event.propertyName !== "transform") return;
+  const finishTurning = () => {
+    if (finished) return;
+    finished = true;
 
-    oldPage.removeEventListener("transitionend", finishTurning);
+    oldPage.removeEventListener("transitionend", onTransitionEnd);
 
-    oldPage.classList.remove(
-      "turning",
-      "forward",
-      "backward",
-      "no-transition"
-    );
-
+    oldPage.classList.remove("turning", "forward", "backward");
     oldPage.style.transform = "";
-
-    // Hide the old page and reveal the new one.
     oldPage.style.display = "none";
 
     newPage.classList.remove("under-page");
     newPage.classList.add("active");
+    newPage.style.display = "block";
 
     isAnimating = false;
   };
 
-  oldPage.addEventListener("transitionend", finishTurning);
+  const onTransitionEnd = (event) => {
+    if (event.target !== oldPage) return;
+    if (event.propertyName !== "transform") return;
 
-  // Fallback in case transitionend does not fire.
-  window.setTimeout(() => {
-    if (isAnimating) finishTurning();
-  }, 1100);
+    finishTurning();
+  };
+
+  oldPage.addEventListener("transitionend", onTransitionEnd);
+
+  window.setTimeout(finishTurning, 1100);
 }
 
 function nextPage() {
